@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+/// Source type of the uploaded architecture input
+enum SourceType {
+  PNG
+  JPG
+  PDF
+  MERMAID
+}
+
+/// Lifecycle of an analysis run
+enum ReviewStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Review {
+  id     String @id @default(cuid())
+  /// Clerk user id — users live in Clerk, not in our DB
+  userId String
+
+  title      String
+  sourceType SourceType
+  status     ReviewStatus @default(PENDING)
+
+  /// UploadThing file URL (null for raw Mermaid input)
+  fileUrl  String?
+  fileKey  String?
+  fileName String?
+  /// Raw Mermaid source when sourceType = MERMAID
+  mermaidSource String? @db.Text
+
+  /// Full structured AI result (ReviewResult JSON, validated with zod)
+  result Json?
+  /// Denormalized for fast list rendering / sorting
+  overallScore Float?
+  /// Error message when status = FAILED
+  error String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([userId, title])
+}
