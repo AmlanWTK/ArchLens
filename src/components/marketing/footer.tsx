@@ -8,7 +8,7 @@ const columns = [
     heading: "Product",
     links: [
       { label: "Features", href: "#features" },
-      { label: "Pricing", href: "#pricing" },
+      // { label: "Pricing", href: "#pricing" }, // disabled while fully free
       { label: "FAQ", href: "#faq" },
     ],
   },

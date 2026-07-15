@@ -9,7 +9,7 @@ import { Logo } from "@/components/shared/logo";
 const links = [
   { href: "#features", label: "Features" },
   { href: "#preview", label: "Product" },
-  { href: "#pricing", label: "Pricing" },
+  // { href: "#pricing", label: "Pricing" }, // disabled while fully free
   { href: "#faq", label: "FAQ" },
 ];
 
