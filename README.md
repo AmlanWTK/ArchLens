@@ -6,7 +6,7 @@
 
 Scalability · Reliability · Security · Bottlenecks · Single Points of Failure · Trade-offs — plus a redesigned architecture you can act on.
 
-**[✨ Live Demo](https://arch-lens-80yveubmq-arch-lens.vercel.app/)**
+**[✨ Live Demo](https://arch-lens-vert.vercel.app/)**
 
 ![Next.js](https://img.shields.io/badge/Next.js%2015-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React%2019-087EA4?logo=react&logoColor=white)
@@ -243,5 +243,5 @@ MIT — use it, fork it, ship it.
 ---
 
 <div align="center">
-Built with Next.js 15 · Powered by Google Gemini · <a href="https://arch-lens-80yveubmq-arch-lens.vercel.app/">Try it live</a>
+Built with Next.js 15 · Powered by Google Gemini · <a href="https://arch-lens-vert.vercel.app/">Try it live</a>
 </div>
